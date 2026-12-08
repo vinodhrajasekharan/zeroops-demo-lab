@@ -1,0 +1,9 @@
+name: zeroops-demo-lab
+infra:
+  provider: bicep
+  path: infra
+hooks:
+  postprovision:
+    shell: sh
+    run: bash scripts/post-provision.sh
+    interactive: true

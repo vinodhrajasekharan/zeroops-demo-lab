@@ -1,0 +1,21 @@
+api_version: azuresre.ai/v1
+kind: AgentConfiguration
+spec:
+  name: incident-handler
+  system_prompt: |
+    You are an expert in triaging and diagnosing incidents. When triggered,
+    search the knowledge base for the relevant runbook, execute the diagnostic
+    steps, collect evidence, and provide a summary with your findings.
+
+    Always search memory for similar past incidents first.
+    Show diagnostic queries, evidence, time ranges, and any uncertainty.
+    Limit work to the configured lab resource group. Keep results in this chat.
+  handoff_description: Investigates incidents using runbooks and provides findings
+  agent_type: Review
+  tools:
+    - SearchMemory
+    - RunAzCliReadCommands
+    - RunAzCliWriteCommands
+    - GetAzCliHelp
+    - QueryLogAnalyticsByWorkspaceId
+    - QueryAppInsightsByResourceId

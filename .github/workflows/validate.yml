@@ -1,0 +1,19 @@
+name: Validate lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell and Python syntax
+        run: |
+          bash -n scripts/setup.sh scripts/prepare-source.sh scripts/post-provision.sh
+          python3 -m compileall -q scripts
+      - name: Compile Bicep
+        run: |
+          az bicep install
+          az bicep build --file infra/main.bicep --outfile /tmp/zeroops-main.json
+      - name: Check pinned app patch
+        run: bash scripts/prepare-source.sh

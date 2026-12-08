@@ -1,0 +1,65 @@
+diff --git a/GrubifyApi/Dockerfile b/GrubifyApi/Dockerfile
+index 463e2ef..9a4a7ef 100644
+--- a/GrubifyApi/Dockerfile
++++ b/GrubifyApi/Dockerfile
+@@ -1,5 +1,5 @@
+ # Build stage
+-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
++FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ WORKDIR /app
+ 
+ # Copy csproj and restore dependencies
+@@ -11,7 +11,7 @@ COPY . ./
+ RUN dotnet publish -c Release -o out
+ 
+ # Runtime stage
+-FROM mcr.microsoft.com/dotnet/aspnet:9.0
++FROM mcr.microsoft.com/dotnet/aspnet:10.0
+ WORKDIR /app
+ COPY --from=build /app/out .
+ 
+diff --git a/GrubifyApi/GrubifyApi.csproj b/GrubifyApi/GrubifyApi.csproj
+index 831c499..c7272e4 100644
+--- a/GrubifyApi/GrubifyApi.csproj
++++ b/GrubifyApi/GrubifyApi.csproj
+@@ -1,14 +1,15 @@
+ ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+ 
+   <PropertyGroup>
+-    <TargetFramework>net9.0</TargetFramework>
++    <TargetFramework>net10.0</TargetFramework>
+     <Nullable>enable</Nullable>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <UserSecretsId>f4c7ddd1-3d70-42e4-b61b-7de51ace9854</UserSecretsId>
+   </PropertyGroup>
+ 
+   <ItemGroup>
+-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.8" />
++    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
++    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
+   </ItemGroup>
+ 
+ </Project>
+diff --git a/GrubifyApi/Program.cs b/GrubifyApi/Program.cs
+index e37bf7e..1554bc7 100644
+--- a/GrubifyApi/Program.cs
++++ b/GrubifyApi/Program.cs
+@@ -68,6 +68,7 @@ app.UseCors("AllowReactApp");
+ 
+ app.UseAuthorization();
+ 
++app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
+ app.MapControllers();
+ 
+ app.Run();
+diff --git a/grubify-frontend/Dockerfile b/grubify-frontend/Dockerfile
+index dc80d81..8999475 100644
+--- a/grubify-frontend/Dockerfile
++++ b/grubify-frontend/Dockerfile
+@@ -1,5 +1,5 @@
+ # Build stage
+-FROM node:18-alpine AS build
++FROM node:22-alpine AS build
+ WORKDIR /app
+ 
+ # Copy package files
