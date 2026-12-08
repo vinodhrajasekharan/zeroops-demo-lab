@@ -4,6 +4,10 @@ An attendee exercise accompanying Vinodh Rajasekharan's ACM/IEEE Austin presenta
 
 This is a personal educational adaptation of the public [Microsoft SRE Agent starter lab](https://github.com/microsoft/sre-agent/tree/main/labs/starter-lab). It contains no Microsoft production code, customer incidents, internal metrics, or personal deployment configuration. It is not an official Microsoft product or support commitment.
 
+## Using an AI assistant
+
+Ask your coding assistant to read [AGENTS.md](AGENTS.md) first. It explains the sandbox boundary, approval flow, evidence standards and cleanup rules. Claude and GitHub Copilot entry points refer to the same guidance. For discussion prompts and incident questions, see [Q&A](docs/QANDA.md).
+
 ## What you will learn
 
 1. Delegate one bounded investigation while retaining human judgment.
